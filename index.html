@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Rahma dan Rara</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+      
+        <div class="calculator" id="calculator">
+            <div class="top-bar">
+                <button class="mode-btn" onclick="toggleMode()">Mode</button>
+                <button class="mode-btn" onclick="toggleHistory()">History</button>
+            </div>
+            <input type="text" id="display" class="display" disabled>
+            <div id="liveResult" class="live-result"></div>
+            <div class="buttons">
+                <button onclick="clearDisplay()">AC</button>
+                <button onclick="deleteLast()">⌫</button>
+                <button onclick="appendValue('(')">(</button>
+                <button onclick="appendValue(')')">)</button>
+                <button onclick="appendValue('%')">%</button>
+                <button onclick="appendValue('√')">√</button>
+                <button onclick="appendValue('^')">^</button>
+                <button class="operator" onclick="appendValue('÷')">÷</button>
+                <button onclick="appendValue('7')">7</button>
+                <button onclick="appendValue('8')">8</button>
+                <button onclick="appendValue('9')">9</button>
+                <button class="operator" onclick="appendValue('x')">x</button>
+                <button onclick="appendValue('4')">4</button>
+                <button onclick="appendValue('5')">5</button>
+                <button onclick="appendValue('6')">6</button>
+                <button class="operator" onclick="appendValue('-')">−</button>
+                <button onclick="appendValue('1')">1</button>
+                <button onclick="appendValue('2')">2</button>
+                <button onclick="appendValue('3')">3</button>
+                <button class="operator" onclick="appendValue('+')">+</button>
+                <button class="zero" onclick="appendValue('0')">0</button>
+                <button onclick="appendValue('.')">.</button>
+                <button class="operator" onclick="calculate()">=</button>
+            </div>
+         
+            <button class="more-btn" onclick="openTrig()">⋯</button>
+        </div>
+        
+        <div class="history" id="historyPanel" style="display:none;">
+            <div class="history-header">
+                <h3>History</h3>
+                <button onclick="clearHistory()">Clear</button>
+            </div>
+            <ul id="historyList"></ul>
+        </div>
+    </div>
+   
+    <div class="overlay" id="overlay" onclick="closeTrig()"></div>
+   
+    <div class="trig-panel" id="trigPanel">
+        <button onclick="appendValue('sin')">sin</button>
+        <button onclick="appendValue('cos')">cos</button>
+        <button onclick="appendValue('tan')">tan</button>
+        <button onclick="appendValue('π')">π</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
